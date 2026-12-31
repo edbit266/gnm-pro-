@@ -1,0 +1,56 @@
+сти',
+          pcl: 'Покраснение, отёк, зуд, сыпь (дерматит, экзема)'
+        },
+        {
+          id: 'p5',
+          organ: 'Молочная железа (железистая ткань)',
+          layer: 'Палеомезодерма',
+          conflict: 'Конфликт заботы / тревоги за гнездо, ребёнка или партнёра',
+          ca: 'Уплотнение, рост аденокарциномы для усиления питания/защиты',
+          pcl: 'Казеозный распад с температурой и ночным потом'
+        }
+      ];
+
+      const STORAGE_KEYS = {
+        theme: 'gnm_pro_theme',
+        programs: 'gnm_pro_programs',
+        diary: 'gnm_pro_diary',
+        tracksArchive: 'gnm_pro_tracks_archive',
+        settings: 'gnm_pro_settings'
+      };
+
+      const state = {
+        programs: loadJSON(STORAGE_KEYS.programs, DEFAULT_PROGRAMS),
+        diary: loadJSON(STORAGE_KEYS.diary, []),
+        tracksArchive: loadJSON(STORAGE_KEYS.tracksArchive, []),
+        settings: loadJSON(STORAGE_KEYS.settings, { tgChannel: '', tgBot: '', apiKey: '', otaUrl: '' }),
+        selectedLayer: 'all',
+        diaryFilter: 'all',
+        trackStep: 1,
+        trackMessages: [],
+        aiMessages: [],
+        books: [],
+        reader: { book: null, pdfDoc: null, page: 1, mode: 'canvas', query: '' }
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      function toast(text) {
+        const el = document.getElementById('toast');
+        el.textContent = text;
+        el.style.display = 'block';
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { el.style.display = 'none
