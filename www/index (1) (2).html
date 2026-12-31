@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>GNM Pro — Доказательная психосоматика</title>
+  <style>
+    :root {
+      --bg: #0b0f0d;
+      --surface: #131a16;
+      --surface-2: #1a241e;
+      --border: #25332b;
+      --text: #eef5f0;
+      --text-muted: #8ea396;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --bottom-nav-h: 68px;
+      --header-h: 58px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-2: #eaf1ed;
+      --border: #d4e0d8;
+      --text: #111c15;
+      --text-muted: #52665a;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --danger: #dc2626;
+      --warning: #d97706;
+      --shadow: 0 4px 16px rgba(17, 28, 21, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+    }
+
+    /* Header */
+    .header {
+      height: var(--header-h);
+      padding: 0 14px;
+      padding-top: env(safe-area-inset-top);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), #047857);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 12px 12px calc(var(--bottom-nav-h) + 20px + env(safe-area-inset-bottom));
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Common UI */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin: 14px 4px 8px;
+      font-weight: 600;
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 15px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 15px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+
+    /* Chips */
+    .chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin: 10px 0;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      white-space: nowrap;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Accordion Program Card */
+    .prog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .prog-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .prog-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .prog-body {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .prog-body.open { display: block; }
+    .prog-row { margin-bottom: 8px; }
+    .prog-label { color: var(--accent); font-weight: 600; font-size: 12.5px; }
+
+    /* Chat */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 280px;
+      max-height: calc(100dvh - 300px);
+      overflow-y: auto;
+      padding: 6px 2px 12px;
+    }
+    .msg {
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-bot {
+      align-self: flex-start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+    .msg-meta {
+      font-size: 11px;
+      opacity: 0.72;
+      margin-top: 5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .chat-compose {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      background: var(--surface-2);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 560px;
+      height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 30;
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-item .nav-icon { font-size: 20px; }
+    .nav-item.active { color: var(--accent); }
+
+    /* Segmented Tabs */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .seg-btn {
+      padding: 8px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    /* Modal / Reader */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    /* PDF Reader */
+    .reader-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 120;
+      flex-direction: column;
+    }
+    .reader-overlay.open { display: flex; }
+    .reader-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .reader-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+    }
+    #pdf-canvas {
+      display: block;
+      max-width: 100%;
+      margin: 0 auto;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .reader-text {
+      line-height: 1.65;
+      white-space: pre-wrap;
+      font-size: 16px;
+    }
+    mark {
+      background: rgba(16, 185, 129, 0.35);
+      color: var(--text);
+      padding: 1px 3px;
+      border-radius: 4px;
+    }
+
+    /* File Label Button */
+    .file-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .hidden-file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--bottom-nav-h) + 18px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111;
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+      border: 1px solid var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-dot">G</div>
+        <span>GNM Pro</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-add-program" title="Добавить программу">＋</button>
+        <button class="icon-btn" id="btn-theme" title="Сменить тему">🌓</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- TAB 1: SEARCH -->
+      <section id="tab-search" class="tab-pane active">
+        <input type="search" id="search-input" class="input" placeholder="Поиск по симптому, органу, конфликту или PDF..." />
+        <div class="chips" id="layer-chips">
+          <button class="chip active" data-layer="all">Все</button>
+          <button class="chip" data-layer="Энтодерма">Энтодерма</button>
+          <button class="chip" data-layer="Палеомезодерма">Палеомезодерма</button>
+          <button class="chip" data-layer="Неомезодерма">Неомезодерма</button>
+          <button class="chip" data-layer="Эктодерма">Эктодерма</button>
+        </div>
+        <div id="pdf-search-results"></div>
+        <div id="program-list"></div>
+      </section>
+
+      <!-- TAB 2: AI SEARCH -->
+      <section id="tab-ai" class="tab-pane">
+        <div class="card">
+          <div style="font-weight:700; margin-bottom:4px;">🤖 ИИ-Поиск GNM Pro</div>
+          <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
+            Ищет сначала по вашей базе ГНМ и загруженным PDF-книгам. При наличии Gemini API-ключа (во вкладке «Ещё») отвечает развёрнуто.
+          </div>
+          <div class="chat-box" id="ai-chat-box"></div>
+          <div class="chat-compose">
+            <input type="text" id="ai-input" class="input" placeholder="Спроси о симптоме, ткани или конфликте..." />
+            <button class="btn btn-primary" id="ai-send">➤</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TRACKS DIALOGUE -->
+      <section id="tab-tracks" class="tab-pane">
+        <div class="seg-tabs">
+          <button class="seg-btn active" data-track-view="chat">Новый диалог</button>
+          <button class="seg-btn" data-track-view="archive">Архив разборов</button>
+        </div>
+
+        <div id="track-chat-view" class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong id="track-step-title">Шаг 1/5: Симптом и ситуация</strong>
+            <button class="btn btn-secondary btn-sm" id="btn-track-reset">Сбросить</button>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar" id="track-progress-bar" style="width: 20%;"></div>
+          </div>
+          <div class="chat-box" id="track-chat-box"></div>
+          <div class="chips" id="track-quick-chips">
+            <button class="chip" data-quick="Не знаю, с чего начать">Не знаю, с чего начать</button>
+            <button class="chip" data-quick="Хочу назвать симптом">Назвать симптом</button>
+            <button class="chip" data-quick="Перейти к следующему шагу">Следующий шаг</button>
+            <button class="chip" data-quick="Сформировать итог разбора">Итог разбора</button>
+          </div>
+          <div class="chat-compose">
+            <input type="text" id="track-input" class="input" placeholder="Опиши ситуацию своими словами..." />
+            <button class="btn btn-primary" id="track-send">➤</button>
+          </div>
+          <button class="btn btn-secondary btn-block" id="btn-track-save" style="margin-top:10px;">💾 Сохранить этот разбор в архив</button>
+        </div>
+
+        <div id="track-archive-view" style="display:none;">
+          <input type="search" id="track-archive-search" class="input" placeholder="Поиск по архиву разборов..." style="margin-bottom:10px;" />
+          <div id="track-archive-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SELF DIALOGUE -->
+      <section id="tab-diary" class="tab-pane">
+        <div class="card">
+          <div style="font-weight:700; margin-bottom:6px;">💬 Диалог с собой</div>
+          <div class="chips" id="diary-filter-chips">
+            <button class="chip active" data-tag="all">Все</button>
+            <button class="chip" data-tag="#трек">#трек</button>
+            <button class="chip" data-tag="#инсайт">#инсайт</button>
+            <button class="chip" data-tag="#вопрос">#вопрос</button>
+            <button class="chip" data-tag="#симптом">#симптом</button>
+          </div>
+          <div class="chat-box" id="diary-chat-box"></div>
+          <div class="chips" id="diary-insert-tags">
+            <button class="chip" data-insert="#трек ">+ #трек</button>
+            <button class="chip" data-insert="#инсайт ">+ #инсайт</button>
+            <button class="chip" data-insert="#вопрос ">+ #вопрос</button>
+            <button class="chip" data-insert="#симптом ">+ #симптом</button>
+          </div>
+          <div class="chat-compose">
+            <input type="text" id="diary-input" class="input" placeholder="Записать мысль, наблюдение, сон..." />
+            <button class="btn btn-primary" id="diary-send">➤</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: MORE -->
+      <section id="tab-more" class="tab-pane">
+        <!-- PDF Library -->
+        <div class="card">
+          <div style="font-weight:700; font-size:15px; margin-bottom:6px;">📚 Мои книги (PDF)</div>
+          <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
+            Загруженные PDF сохраняются в памяти устройства (IndexedDB), читаются прямо здесь и участвуют в поиске.
+          </div>
+          <input type="file" id="pdf-file-input" class="hidden-file-input" accept=".pdf,application/pdf" />
+          <label for="pdf-file-input" class="file-label">➕ Добавить книгу PDF</label>
+          <div id="pdf-status" style="font-size:12.5px; color:var(--accent); margin-top:8px;"></div>
+          <div class="progress-wrap" id="pdf-progress-wrap" style="display:none;">
+            <div class="progress-bar" id="pdf-progress-bar" style="width:0%;"></div>
+          </div>
+          <div id="pdf-books-list" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- Telegram -->
+        <div class="card">
+          <div style="font-weight:700; font-size:15px; margin-bottom:8px;">✈️ Telegram и Бот</div>
+          <input type="url" id="tg-channel-input" class="input" placeholder="Ссылка на Telegram-канал (https://t.me/...)" style="margin-bottom:8px;" />
+          <input type="url" id="tg-bot-input" class="input" placeholder="Ссылка на Telegram-бота (https://t.me/...)" style="margin-bottom:10px;" />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button class="btn btn-primary" id="btn-save-tg">Сохранить</button>
+            <a class="btn btn-secondary" id="btn-open-tg-bot" href="#" target="_blank" rel="noopener">Открыть бота</a>
+          </div>
+        </div>
+
+        <!-- Gemini API Key -->
+        <div class="card">
+          <div style="font-weight:700; font-size:15px; margin-bottom:6px;">🔑 Gemini API (опционально)</div>
+          <input type="password" id="gemini-key-input" class="input" placeholder="Вставьте API-ключ для живого ИИ..." style="margin-bottom:8px;" />
+          <button class="btn btn-secondary btn-block" id="btn-save-api">Сохранить ключ</button>
+        </div>
+
+        <!-- JSON & OTA Updates -->
+        <div class="card">
+          <div style="font-weight:700; font-size:15px; margin-bottom:8px;">🔄 Обновления JSON и OTA</div>
+          <input type="file" id="json-import-input" class="hidden-file-input" accept=".json,application/json" />
+          <label for="json-import-input" class="btn btn-secondary btn-block" style="margin-bottom:8px;">📂 Загрузить базу JSON с телефона</label>
+          <button class="btn btn-secondary btn-block" id="btn-export-json" style="margin-bottom:10px;">⬇️ Экспортировать резервную копию</button>
+          <input type="url" id="ota-url-input" class="input" placeholder="URL файла обновлений (raw.githubusercontent.com/...)" style="margin-bottom:8px;" />
+          <button class="btn btn-primary btn-block" id="btn-ota-check">☁️ Проверить обновление по воздуху</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="tab-search">
+        <span class="nav-icon">🔍</span><span>Поиск</span>
+      </button>
+      <button class="nav-item" data-tab="tab-ai">
+        <span class="nav-icon">🤖</span><span>ИИ-Поиск</span>
+      </button>
+      <button class="nav-item" data-tab="tab-tracks">
+        <span class="nav-icon">🧭</span><span>Треки</span>
+      </button>
+      <button class="nav-item" data-tab="tab-diary">
+        <span class="nav-icon">💬</span><span>Диалог</span>
+      </button>
+      <button class="nav-item" data-tab="tab-more">
+        <span class="nav-icon">⚙️</span><span>Ещё</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Add Program Modal -->
+  <div class="modal-backdrop" id="modal-add-prog">
+    <div class="modal">
+      <div class="modal-header">
+        <strong>Новая программа ГНМ</strong>
+        <button class="icon-btn" id="btn-close-modal">✕</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <input type="text" id="new-prog-organ" class="input" placeholder="Орган / ткань *" />
+        <select id="new-prog-layer" class="select">
+          <option value="Энтодерма">Энтодерма</option>
+          <option value="Палеомезодерма">Палеомезодерма</option>
+          <option value="Неомезодерма">Неомезодерма</option>
+          <option value="Эктодерма">Эктодерма</option>
+        </select>
+        <input type="text" id="new-prog-conflict" class="input" placeholder="Биологический конфликт *" />
+        <textarea id="new-prog-ca" class="textarea" placeholder="Активная фаза (КА-фаза)"></textarea>
+        <textarea id="new-prog-pcl" class="textarea" placeholder="Фаза восстановления (ПКЛ-фаза)"></textarea>
+        <button class="btn btn-primary btn-block" id="btn-submit-prog">Сохранить в базу</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF Reader Overlay -->
+  <div class="reader-overlay" id="pdf-reader">
+    <div class="reader-bar">
+      <button class="btn btn-secondary btn-sm" id="reader-close">← Назад</button>
+      <div id="reader-title" style="font-size:13px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; text-align:center;">Книга</div>
+      <button class="btn btn-secondary btn-sm" id="reader-mode-toggle">Текст</button>
+    </div>
+    <div class="reader-bar" style="gap:6px;">
+      <button class="btn btn-secondary btn-sm" id="reader-prev">◀</button>
+      <span id="reader-page-info" style="font-size:12.5px; min-width:74px; text-align:center;">1 / 1</span>
+      <button class="btn btn-secondary btn-sm" id="reader-next">▶</button>
+      <input type="search" id="reader-search" class="input" style="padding:6px 9px; font-size:12.5px;" placeholder="Найти в книге..." />
+    </div>
+    <div class="reader-content" id="reader-content">
+      <canvas id="pdf-canvas"></canvas>
+      <div id="reader-text-view" class="reader-text" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- PDF.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    (function () {
+      const DEFAULT_PROGRAMS = [
+        {
+          id: 'p1',
+          organ: 'Желудок (малая кривизна) / Двенадцатиперстная кишка',
+          layer: 'Эктодерма',
+          conflict: 'Территориальная злость / невозможность переварить ситуацию',
+          ca: 'Изъязвление слизистой (обычно без боли, спазмы)',
+          pcl: 'Восстановление ткани, боль, изжога, тошнота, риск кровотечения на эпикризисе'
+        },
+        {
+          id: 'p2',
+          organ: 'Печень (паренхима)',
+          layer: 'Энтодерма',
+          conflict: 'Конфликт страха голода / куска, который нельзя потерять',
+          ca: 'Рост клеток паренхимы печени для лучшего усвоения',
+          pcl: 'Распад лишних клеток с помощью грибков/микобактерий, ночная потливость, слабость'
+        },
+        {
+          id: 'p3',
+          organ: 'Кости и суставы',
+          layer: 'Неомезодерма',
+          conflict: 'Глубокий конфликт самообесценивания (СО)',
+          ca: 'Некроз / разрежение ткани, снижение функции без сильной боли',
+          pcl: 'Восстановление с избытком (отек, сильная боль, воспаление, укрепление ткани)'
+        },
+        {
+          id: 'p4',
+          organ: 'Кожа (эпидермис)',
+          layer: 'Эктодерма',
+          conflict: 'Конфликт разделения (потеря или нежелательный контакт)',
+          ca: 'Сухость, шелушение, онемение, снижение чувствительности',
+          pcl: 'Покраснение, отёк, зуд, сыпь (дерматит, экзема)'
+        },
+        {
+          id: 'p5',
+          organ: 'Молочная железа (железистая ткань)',
+          layer: 'Палеомезодерма',
+          conflict: 'Конфликт заботы / тревоги за гнездо, ребёнка или партнёра',
+          ca: 'Уплотнение, рост аденокарциномы для усиления питания/защиты',
+          pcl: 'Казеозный распад с температурой и ночным потом'
+        }
+      ];
+
+      const STORAGE_KEYS = {
+        theme: 'gnm_pro_theme',
+        programs: 'gnm_pro_programs',
+        diary: 'gnm_pro_diary',
+        tracksArchive: 'gnm_pro_tracks_archive',
+        settings: 'gnm_pro_settings'
+      };
+
+      const state = {
+        programs: loadJSON(STORAGE_KEYS.programs, DEFAULT_PROGRAMS),
+        diary: loadJSON(STORAGE_KEYS.diary, []),
+        tracksArchive: loadJSON(STORAGE_KEYS.tracksArchive, []),
+        settings: loadJSON(STORAGE_KEYS.settings, { tgChannel: '', tgBot: '', apiKey: '', otaUrl: '' }),
+        selectedLayer: 'all',
+        diaryFilter: 'all',
+        trackStep: 1,
+        trackMessages: [],
+        aiMessages: [],
+        books: [],
+        reader: { book: null, pdfDoc: null, page: 1, mode: 'canvas', query: '' }
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      function toast(text) {
+        const el = document.getElementById('toast');
+        el.textContent = text;
+        el.style.display = 'block';
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { el.style.display = 'none'; }, 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, s => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[s]));
+      }
+
+      // Theme
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        saveJSON(STORAGE_KEYS.theme, theme);
+      }
+
+      // IndexedDB for PDFs
+      const DB_NAME = 'gnm_pro_pdf_db';
+      const STORE_NAME = 'books';
+
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function dbGetAllBooks() {
+        try {
+          const db = await openDB();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const req = tx.objectStore(STORE_NAME).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error);
+          });
+        } catch (e) {
+          return [];
+        }
+      }
+
+      async function dbSaveBook(book) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(book);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function dbDeleteBook(id) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      // Render Programs & Search
+      function renderPrograms() {
+        const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+        const listEl = document.getElementById('program-list');
+        const pdfResEl = document.getElementById('pdf-search-results');
+
+        const filtered = state.programs.filter(p => {
+          const layerOk = state.selectedLayer === 'all' || p.layer === state.selectedLayer;
+          if (!layerOk) return false;
+          if (!q) return true;
+          return `${p.organ} ${p.layer} ${p.conflict} ${p.ca} ${p.pcl}`.toLowerCase().includes(q);
+        });
+
+        listEl.innerHTML = filtered.map(p => `
+          <div class="card">
+            <div class="prog-header" data-toggle="${p.id}">
+              <div>
+                <div class="prog-title">${escapeHtml(p.organ)}</div>
+                <div class="prog-sub">${escapeHtml(p.conflict)}</div>
+              </div>
+              <span class="badge">${escapeHtml(p.layer)}</span>
+            </div>
+            <div class="prog-body" id="body-${p.id}">
+              <div class="prog-row"><div class="prog-label">Активная фаза (КА):</div>${escapeHtml(p.ca)}</div>
+              <div class="prog-row"><div class="prog-label">Фаза восстановления (ПКЛ):</div>${escapeHtml(p.pcl)}</div>
+            </div>
+          </div>
+        `).join('') || `<div class="card" style="text-align:center; color:var(--text-muted);">Ничего не найдено в базе программ.</div>`;
+
+        listEl.querySelectorAll('[data-toggle]').forEach(el => {
+          el.addEventListener('click', () => {
+            const body = document.getElementById('body-' + el.dataset.toggle);
+            if (body) body.classList.toggle('open');
+          });
+        });
+
+        // Search inside PDF books
+        if (q.length >= 2 && state.books.length > 0) {
+          const hits = [];
+          for (const book of state.books) {
+            const pages = book.pagesText || [];
+            for (let i = 0; i < pages.length; i++) {
+              const txt = pages[i] || '';
+              const idx = txt.toLowerCase().indexOf(q);
+              if (idx !== -1) {
+                const start = Math.max(0, idx - 50);
+                const end = Math.min(txt.length, idx + q.length + 90);
+                hits.push({
+                  bookId: book.id,
+                  title: book.title,
+                  page: i + 1,
+                  snippet: txt.slice(start, end)
+                });
+                if (hits.length >= 6) break;
+              }
+            }
+            if (hits.length >= 6) break;
+          }
+
+          if (hits.length > 0) {
+            pdfResEl.innerHTML = `<div class="section-title">Найдено в ваших PDF-книгах</div>` + hits.map(h => `
+              <div class="card" style="cursor:pointer; border-color:var(--accent);" data-open-book="${h.bookId}" data-open-page="${h.page}">
+                <div style="font-size:12.5px; font-weight:700; color:var(--accent);">📖 ${escapeHtml(h.title)} — стр. ${h.page}</div>
+                <div style="font-size:13px; margin-top:4px; color:var(--text-muted);">...${escapeHtml(h.snippet)}...</div>
+              </div>
+            `).join('');
+            pdfResEl.querySelectorAll('[data-open-book]').forEach(el => {
+              el.addEventListener('click', () => openReader(el.dataset.openBook, Number(el.dataset.openPage)));
+            });
+          } else {
+            pdfResEl.innerHTML = '';
+          }
+        } else {
+          pdfResEl.innerHTML = '';
+        }
+      }
+
+      // PDF Books List & Upload
+      function renderBooksList() {
+        const el = document.getElementById('pdf-books-list');
+        if (!state.books.length) {
+          el.innerHTML = `<div style="font-size:13px; color:var(--text-muted); text-align:center; padding:8px 0;">Книги ещё не добавлены.</div>`;
+          return;
+        }
+        el.innerHTML = state.books.map(b => `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px; background:var(--surface-2); border-radius:12px; margin-bottom:8px;">
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:14px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(b.title)}</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">${b.pageCount || '?'} стр. · ${escapeHtml(b.date || '')}</div>
+            </div>
+            <button class="btn btn-primary btn-sm" data-read="${b.id}">Читать</button>
+            <button class="btn btn-danger btn-sm" data-del-book="${b.id}">✕</button>
+          </div>
+        `).join('');
+
+        el.querySelectorAll('[data-read]').forEach(btn => {
+          btn.addEventListener('click', () => openReader(btn.dataset.read));
+        });
+        el.querySelectorAll('[data-del-book]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            await dbDeleteBook(btn.dataset.delBook);
+            state.books = await dbGetAllBooks();
+            renderBooksList();
+            renderPrograms();
+            toast('Книга удалена');
+          });
+        });
+      }
+
+      async function handlePdfUpload(file) {
+        if (!file) return;
+        const status = document.getElementById('pdf-status');
+        const pWrap = document.getElementById('pdf-progress-wrap');
+        const pBar = document.getElementById('pdf-progress-bar');
+
+        status.textContent = `Загрузка: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} МБ)...`;
+        pWrap.style.display = 'block';
+        pBar.style.width = '10%';
+
+        try {
+          const buffer = await file.arrayBuffer();
+          let pageCount = 0;
+          const pagesText = [];
+
+          if (window.pdfjsLib) {
+            try {
+              pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+              const pdf = await pdfjsLib.getDocument({ data: buffer.slice(0) }).promise;
+              pageCount = pdf.numPages;
+              const maxIndex = Math.min(pageCount, 300);
+              for (let i = 1; i <= maxIndex; i++) {
+                const page = await pdf.getPage(i);
+                const content = await page.getTextContent();
+                pagesText.push(content.items.map(it => it.str).join(' '));
+                pBar.style.width = `${Math.round(10 + (i / maxIndex) * 85)}%`;
+                status.textContent = `Индексация: ${i} / ${pageCount} стр.`;
+              }
+            } catch (err) {
+              status.textContent = 'PDF сохранён (текстовый индекс недоступен в этом режиме).';
+            }
+          }
+
+          const book = {
+            id: 'book_' + Date.now(),
+            title: file.name.replace(/\.pdf$/i, ''),
+            data: buffer,
+            pageCount: pageCount || 1,
+            pagesText,
+            lastPage: 1,
+            date: new Date().toLocaleDateString('ru-RU')
+          };
+
+          await dbSaveBook(book);
+          state.books = await dbGetAllBooks();
+          pBar.style.width = '100%';
+          status.textContent = `Готово! Добавлена книга «${book.title}».`;
+          renderBooksList();
+          toast('Книга PDF сохранена');
+          setTimeout(() => { pWrap.style.display = 'none'; }, 1200);
+        } catch (err) {
+          status.textContent = 'Ошибка чтения PDF: ' + (err.message || err);
+          pWrap.style.display = 'none';
+        }
+      }
+
+      // Reader
+      async function openReader(bookId, startPage) {
+        const book = state.books.find(b => b.id === bookId);
+        if (!book) return;
+        state.reader.book = book;
+        state.reader.page = startPage || book.lastPage || 1;
+        state.reader.mode = 'canvas';
+        document.getElementById('reader-title').textContent = book.title;
+        document.getElementById('reader-mode-toggle').textContent = 'Текст';
+        document.getElementById('pdf-reader').classList.add('open');
+
+        try {
+          if (window.pdfjsLib) {
+            state.reader.pdfDoc = await pdfjsLib.getDocument({ data: book.data.slice(0) }).promise;
+          } else {
+            state.reader.pdfDoc = null;
+          }
+        } catch (e) {
+          state.reader.pdfDoc = null;
+          state.reader.mode = 'text';
+        }
+        renderReaderPage();
+      }
+
+      async function renderReaderPage() {
+        const { book, pdfDoc, page, mode, query } = state.reader;
+        if (!book) return;
+        const total = pdfDoc ? pdfDoc.numPages : (book.pageCount || 1);
+        state.reader.page = Math.max(1, Math.min(page, total));
+        document.getElementById('reader-page-info').textContent = `${state.reader.page} / ${total}`;
+
+        book.lastPage = state.reader.page;
+        dbSaveBook(book).catch(() => {});
+
+        const canvas = document.getElementById('pdf-canvas');
+        const textView = document.getElementById('reader-text-view');
+
+        if (mode === 'canvas' && pdfDoc) {
+          canvas.style.display = 'block';
+          textView.style.display = 'none';
+          const p = await pdfDoc.getPage(state.reader.page);
+          const viewport = p.getViewport({ scale: 1.35 });
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          await p.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        } else {
+          canvas.style.display = 'none';
+          textView.style.display = 'block';
+          let txt = escapeHtml((book.pagesText && book.pagesText[state.reader.page - 1]) || 'Текст страницы не извлечён.');
+          if (query) {
+            const safeQ = query.replace(/[.*+?^${}()|[\]\]/g, '\$&');
+            txt = txt.replace(new RegExp(`(${safeQ})`, 'gi'), '<mark>$1</mark>');
+          }
+          textView.innerHTML = txt;
+        }
+      }
+
+      // Gemini API helper
+      async function callGemini(prompt) {
+        const key = state.settings.apiKey;
+        if (!key) return null;
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          });
+          const data = await res.json();
+          return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      // AI Search
+      function renderAiChat() {
+        const box = document.getElementById('ai-chat-box');
+        if (!state.aiMessages.length) {
+          state.aiMessages.push({
+            role: 'bot',
+            text: 'Привет! Напиши симптом, орган или ситуацию. Я найду совпадения в твоей базе ГНМ и загруженных PDF-книгах.'
+          });
+        }
+        box.innerHTML = state.aiMessages.map(m => `<div class="msg ${m.role === 'user' ? 'msg-user' : 'msg-bot'}">${escapeHtml(m.text)}</div>`).join('');
+        box.scrollTop = box.scrollHeight;
+      }
+
+      async function sendAiQuery() {
+        const inp = document.getElementById('ai-input');
+        const q = inp.value.trim();
+        if (!q) return;
+        inp.value = '';
+        state.aiMessages.push({ role: 'user', text: q });
+        renderAiChat();
+
+        const ql = q.toLowerCase();
+        const progHits = state.programs.filter(p => `${p.organ} ${p.conflict} ${p.ca} ${p.pcl}`.toLowerCase().includes(ql)).slice(0, 3);
+        const bookSnippets = [];
+        for (const b of state.books) {
+          (b.pagesText || []).forEach((t, i) => {
+            if (bookSnippets.length < 3 && (t || '').toLowerCase().includes(ql)) {
+              bookSnippets.push(`«${b.title}», стр. ${i + 1}: ${t.slice(0, 180)}...`);
+            }
+          });
+        }
+
+        const context = [
+          progHits.length ? 'База ГНМ:
+' + progHits.map(p => `- ${p.organ} (${p.layer}): ${p.conflict}. КА: ${p.ca}. ПКЛ: ${p.pcl}`).join('
+') : '',
+          bookSnippets.length ? 'Из PDF-книг:
+' + bookSnippets.join('
+') : ''
+        ].filter(Boolean).join('
+
+');
+
+        let answer = await callGemini(`Ты эксперт по ГНМ (5 Биологических Законов). Отвечай кратко, по делу и опирайся на контекст.
+
+Контекст:
+${context || 'Нет прямых совпадений'}
+
+Вопрос пользователя: ${q}`);
+        if (!answer) {
+          answer = context || 'Прямых совпадений в локальной базе и PDF-книгах не найдено. Попробуй указать орган или другой ключевой термин, либо добавь Gemini API-ключ во вкладке «Ещё».';
+        }
+        state.aiMessages.push({ role: 'bot', text: answer });
+        renderAiChat();
+      }
+
+      // Tracks Step-by-step Dialogue
+      const TRACK_STEPS = [
+        { title: 'Шаг 1/5: Симптом и ситуация', prompt: 'Опиши, какой симптом сейчас беспокоит или какая ситуация повторяется?' },
+        { title: 'Шаг 2/5: СДХ и момент шока', prompt: 'Когда впервые или в последний раз это началось? Что произошло неожиданно прямо перед этим?' },
+        { title: 'Шаг 3/5: Поиск трека / триггера', prompt: 'Что именно было рядом в тот момент — звук, запах, слово, человек, место или освещение?' },
+        { title: 'Шаг 4/5: Эмоция и восприятие', prompt: 'Какой была самая первая телесная и эмоциональная реакция (обида, страх, злость, обесценивание, разделение)?' },
+        { title: 'Шаг 5/5: Развязка и осознание', prompt: 'Какой вывод можно сделать сейчас? Что поможет психике отделить сегодняшний день от того прошлого события?' }
+      ];
+
+      function initTrackChat() {
+        state.trackStep = 1;
+        state.trackMessages = [{ role: 'bot', text: TRACK_STEPS[0].prompt }];
+        renderTrackChat();
+      }
+
+      function renderTrackChat() {
+        const s = TRACK_STEPS[Math.min(state.trackStep - 1, 4)];
+        document.getElementById('track-step-title').textContent = s.title;
+        document.getElementById('track-progress-bar').style.width = `${(Math.min(state.trackStep, 5) / 5) * 100}%`;
+        const box = document.getElementById('track-chat-box');
+        box.innerHTML = state.trackMessages.map(m => `<div class="msg ${m.role === 'user' ? 'msg-user' : 'msg-bot'}">${escapeHtml(m.text)}</div>`).join('');
+        box.scrollTop = box.scrollHeight;
+      }
+
+      async function sendTrackMsg(presetText) {
+        const inp = document.getElementById('track-input');
+        const text = (presetText || inp.value).trim();
+        if (!text) return;
+        inp.value = '';
+        state.trackMessages.push({ role: 'user', text });
+
+        if (text === 'Сформировать итог разбора') {
+          const summary = 'ИТОГ РАЗБОРА ТРЕКА:
+' + state.trackMessages
+            .filter(m => m.role === 'user' && m.text !== 'Сформировать итог разбора')
+            .map((m, i) => `${i + 1}. ${m.text}`).join('
+');
+          state.trackMessages.push({ role: 'bot', text: summary + '
+
+Можешь сохранить этот разбор в архив кнопкой ниже.' });
+          renderTrackChat();
+          return;
+        }
+
+        if (state.trackStep < 5) state.trackStep++;
+        const nextStep = TRACK_STEPS[state.trackStep - 1];
+        const history = state.trackMessages.map(m => `${m.role === 'user' ? 'Пользователь' : 'Коуч'}: ${m.text}`).join('
+');
+        let reply = await callGemini(`Ты бережный пошаговый коуч по ГНМ. Разбираешь трек (сейчас ${nextStep.title}). Задай ОДИН точный вопрос на основе ответов пользователя.
+
+История:
+${history}`);
+        if (!reply) {
+          reply = `Принял, зафиксировал это. ${nextStep.prompt}`;
+        }
+        state.trackMessages.push({ role: 'bot', text: reply });
+        renderTrackChat();
+      }
+
+      function renderTracksArchive() {
+        const q = (document.getElementById('track-archive-search').value || '').toLowerCase();
+        const el = document.getElementById('track-archive-list');
+        const items = state.tracksArchive.filter(t => JSON.stringify(t).toLowerCase().includes(q));
+        if (!items.length) {
+          el.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">Архив разборов пока пуст.</div>`;
+          return;
+        }
+        el.innerHTML = items.map(t => `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="font-size:13.5px;">📅 ${escapeHtml(t.date)}</strong>
+              <button class="btn btn-danger btn-sm" data-del-track="${t.id}">Удалить</button>
+            </div>
+            <div style="font-size:13px; color:var(--text-muted); white-space:pre-wrap;">${escapeHtml(t.preview)}</div>
+          </div>
+        `).join('');
+        el.querySelectorAll('[data-del-track]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.tracksArchive = state.tracksArchive.filter(x => x.id !== btn.dataset.delTrack);
+            saveJSON(STORAGE_KEYS.tracksArchive, state.tracksArchive);
+            renderTracksArchive();
+          });
+        });
+      }
+
+      // Self Dialogue / Diary
+      function renderDiary() {
+        const box = document.getElementById('diary-chat-box');
+        const items = state.diary.filter(d => state.diaryFilter === 'all' || d.text.includes(state.diaryFilter));
+        if (!items.length) {
+          box.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:24px 0; font-size:13.5px;">Напиши первую заметку, сон или инсайт.</div>`;
+          return;
+        }
+        box.innerHTML = items.map(d => `
+          <div class="msg msg-user" style="align-self:stretch; max-width:100%;">
+            ${escapeHtml(d.text)}
+            <div class="msg-meta">
+              <span>${escapeHtml(d.date)}</span>
+              <span style="cursor:pointer; text-decoration:underline;" data-del-diary="${d.id}">удалить</span>
+            </div>
+          </div>
+        `).join('');
+        box.scrollTop = box.scrollHeight;
+        box.querySelectorAll('[data-del-diary]').forEach(el => {
+          el.addEventListener('click', () => {
+            state.diary = state.diary.filter(x => x.id !== el.dataset.delDiary);
+            saveJSON(STORAGE_KEYS.diary, state.diary);
+            renderDiary();
+          });
+        });
+      }
+
+      function sendDiary() {
+        const inp = document.getElementById('diary-input');
+        const text = inp.value.trim();
+        if (!text) return;
+        inp.value = '';
+        state.diary.push({ id: 'd_' + Date.now(), text, date: new Date().toLocaleString('ru-RU') });
+        saveJSON(STORAGE_KEYS.diary, state.diary);
+        renderDiary();
+      }
+
+      // Settings Load
+      function loadSettingsUI() {
+        document.getElementById('tg-channel-input').value = state.settings.tgChannel || '';
+        document.getElementById('tg-bot-input').value = state.settings.tgBot || '';
+        document.getElementById('gemini-key-input').value = state.settings.apiKey || '';
+        document.getElementById('ota-url-input').value = state.settings.otaUrl || '';
+        const botBtn = document.getElementById('btn-open-tg-bot');
+        botBtn.href = state.settings.tgBot || '#';
+      }
+
+      // Init
+      document.addEventListener('DOMContentLoaded', async () => {
+        applyTheme(loadJSON(STORAGE_KEYS.theme, 'dark'));
+
+        // Bottom Nav
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(btn.dataset.tab).classList.add('active');
+          });
+        });
+
+        // Theme toggle
+        document.getElementById('btn-theme').addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme');
+          applyTheme(cur === 'dark' ? 'light' : 'dark');
+        });
+
+        // Search
+        document.getElementById('search-input').addEventListener('input', renderPrograms);
+        document.querySelectorAll('#layer-chips .chip').forEach(ch => {
+          ch.addEventListener('click', () => {
+            document.querySelectorAll('#layer-chips .chip').forEach(c => c.classList.remove('active'));
+            ch.classList.add('active');
+            state.selectedLayer = ch.dataset.layer;
+            renderPrograms();
+          });
+        });
+
+        // Add Program Modal
+        const modal = document.getElementById('modal-add-prog');
+        document.getElementById('btn-add-program').addEventListener('click', () => modal.classList.add('open'));
+        document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.remove('open'));
+        document.getElementById('btn-submit-prog').addEventListener('click', () => {
+          const organ = document.getElementById('new-prog-organ').value.trim();
+          const conflict = document.getElementById('new-prog-conflict').value.trim();
+          if (!organ || !conflict) return toast('Заполните орган и конфликт');
+          state.programs.unshift({
+            id: 'p_' + Date.now(),
+            organ,
+            layer: document.getElementById('new-prog-layer').value,
+            conflict,
+            ca: document.getElementById('new-prog-ca').value.trim() || '—',
+            pcl: document.getElementById('new-prog-pcl').value.trim() || '—'
+          });
+          saveJSON(STORAGE_KEYS.programs, state.programs);
+          modal.classList.remove('open');
+          renderPrograms();
+          toast('Программа добавлена');
+        });
+
+        // AI Search
+        renderAiChat();
+        document.getElementById('ai-send').addEventListener('click', sendAiQuery);
+        document.getElementById('ai-input').addEventListener('keydown', e => { if (e.key === 'Enter') sendAiQuery(); });
+
+        // Tracks
+        initTrackChat();
+        renderTracksArchive();
+        document.querySelectorAll('[data-track-view]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-track-view]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const isChat = btn.dataset.trackView === 'chat';
+            document.getElementById('track-chat-view').style.display = isChat ? 'block' : 'none';
+            document.getElementById('track-archive-view').style.display = isChat ? 'none' : 'block';
+          });
+        });
+        document.getElementById('track-send').addEventListener('click', () => sendTrackMsg());
+        document.getElementById('track-input').addEventListener('keydown', e => { if (e.key === 'Enter') sendTrackMsg(); });
+        document.getElementById('btn-track-reset').addEventListener('click', initTrackChat);
+        document.querySelectorAll('#track-quick-chips .chip').forEach(ch => {
+          ch.addEventListener('click', () => sendTrackMsg(ch.dataset.quick));
+        });
+        document.getElementById('btn-track-save').addEventListener('click', () => {
+          const userMsgs = state.trackMessages.filter(m => m.role === 'user');
+          if (!userMsgs.length) return toast('Сначала опишите ситуацию в чате');
+          state.tracksArchive.unshift({
+            id: 'tr_' + Date.now(),
+            date: new Date().toLocaleString('ru-RU'),
+            preview: userMsgs.map(m => '• ' + m.text).join('
+'),
+            messages: state.trackMessages
+          });
+          saveJSON(STORAGE_KEYS.tracksArchive, state.tracksArchive);
+          renderTracksArchive();
+          toast('Разбор сохранён в архив');
+        });
+        document.getElementById('track-archive-search').addEventListener('input', renderTracksArchive);
+
+        // Diary
+        renderDiary();
+        document.getElementById('diary-send').addEventListener('click', sendDiary);
+        document.getElementById('diary-input').addEventListener('keydown', e => { if (e.key === 'Enter') sendDiary(); });
+        document.querySelectorAll('#diary-filter-chips .chip').forEach(ch => {
+          ch.addEventListener('click', () => {
+            document.querySelectorAll('#diary-filter-chips .chip').forEach(c => c.classList.remove('active'));
+            ch.classList.add('active');
+            state.diaryFilter = ch.dataset.tag;
+            renderDiary();
+          });
+        });
+        document.querySelectorAll('#diary-insert-tags .chip').forEach(ch => {
+          ch.addEventListener('click', () => {
+            const inp = document.getElementById('diary-input');
+            inp.value = ch.dataset.insert + inp.value;
+            inp.focus();
+          });
+        });
+
+        // PDF Upload & Reader
+        state.books = await dbGetAllBooks();
+        renderBooksList();
+        renderPrograms();
+
+        document.getElementById('pdf-file-input').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) handlePdfUpload(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('reader-close').addEventListener('click', () => {
+          document.getElementById('pdf-reader').classList.remove('open');
+        });
+        document.getElementById('reader-prev').addEventListener('click', () => {
+          state.reader.page--;
+          renderReaderPage();
+        });
+        document.getElementById('reader-next').addEventListener('click', () => {
+          state.reader.page++;
+          renderReaderPage();
+        });
+        document.getElementById('reader-mode-toggle').addEventListener('click', (e) => {
+          state.reader.mode = state.reader.mode === 'canvas' ? 'text' : 'canvas';
+          e.target.textContent = state.reader.mode === 'canvas' ? 'Текст' : 'PDF';
+          renderReaderPage();
+        });
+        document.getElementById('reader-search').addEventListener('input', (e) => {
+          state.reader.query = e.target.value.trim();
+          if (state.reader.query && state.reader.book?.pagesText) {
+            const idx = state.reader.book.pagesText.findIndex(t => (t || '').toLowerCase().includes(state.reader.query.toLowerCase()));
+            if (idx !== -1) state.reader.page = idx + 1;
+          }
+          renderReaderPage();
+        });
+
+        // Settings
+        loadSettingsUI();
+        document.getElementById('btn-save-tg').addEventListener('click', () => {
+          state.settings.tgChannel = document.getElementById('tg-channel-input').value.trim();
+          state.settings.tgBot = document.getElementById('tg-bot-input').value.trim();
+          saveJSON(STORAGE_KEYS.settings, state.settings);
+          loadSettingsUI();
+          toast('Telegram настройки сохранены');
+        });
+        document.getElementById('btn-save-api').addEventListener('click', () => {
+          state.settings.apiKey = document.getElementById('gemini-key-input').value.trim();
+          saveJSON(STORAGE_KEYS.settings, state.settings);
+          toast('API-ключ сохранён');
+        });
+
+        // JSON Import/Export & OTA
+        document.getElementById('json-import-input').addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            const data = JSON.parse(await file.text());
+            if (Array.isArray(data.programs)) state.programs = data.programs;
+            else if (Array.isArray(data)) state.programs = data;
+            saveJSON(STORAGE_KEYS.programs, state.programs);
+            renderPrograms();
+            toast('База JSON обновлена');
+          } catch (err) {
+            toast('Ошибка в формате JSON');
+          }
+          e.target.value = '';
+        });
+
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          const payload = { programs: state.programs, diary: state.diary, tracksArchive: state.tracksArchive };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'gnm_pro_backup.json';
+          a.click();
+          toast('Резервная копия выгружена');
+        });
+
+        document.getElementById('btn-ota-check').addEventListener('click', async () => {
+          const url = document.getElementById('ota-url-input').value.trim();
+          state.settings.otaUrl = url;
+          saveJSON(STORAGE_KEYS.settings, state.settings);
+          if (!url) return toast('Введите URL файла обновлений');
+          try {
+            const res = await fetch(url);
+            const data = await res.json();
+            if (Array.isArray(data.programs)) state.programs = data.programs;
+            else if (Array.isArray(data)) state.programs = data;
+            saveJSON(STORAGE_KEYS.programs, state.programs);
+            renderPrograms();
+            toast('Обновление по воздуху загружено!');
+          } catch (err) {
+            toast('Не удалось загрузить обновление');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
