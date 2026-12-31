@@ -1085,7 +1085,7 @@
           textView.style.display = 'block';
           let txt = escapeHtml((book.pagesText && book.pagesText[state.reader.page - 1]) || 'Текст страницы не извлечён.');
           if (query) {
-            const safeQ = query.replace(/[.*+?^${}()|[\]\]/g, '\$&');
+            const safeQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             txt = txt.replace(new RegExp(`(${safeQ})`, 'gi'), '<mark>$1</mark>');
           }
           textView.innerHTML = txt;
@@ -1142,15 +1142,9 @@
         }
 
         const context = [
-          progHits.length ? 'База ГНМ:
-' + progHits.map(p => `- ${p.organ} (${p.layer}): ${p.conflict}. КА: ${p.ca}. ПКЛ: ${p.pcl}`).join('
-') : '',
-          bookSnippets.length ? 'Из PDF-книг:
-' + bookSnippets.join('
-') : ''
-        ].filter(Boolean).join('
-
-');
+          progHits.length ? 'База ГНМ:\n' + progHits.map(p => `- ${p.organ} (${p.layer}): ${p.conflict}. КА: ${p.ca}. ПКЛ: ${p.pcl}`).join('\n') : '',
+          bookSnippets.length ? 'Из PDF-книг:\n' + bookSnippets.join('\n') : ''
+        ].filter(Boolean).join('\n\n');
 
         let answer = await callGemini(`Ты эксперт по ГНМ (5 Биологических Законов). Отвечай кратко, по делу и опирайся на контекст.
 
@@ -1197,22 +1191,17 @@ ${context || 'Нет прямых совпадений'}
         state.trackMessages.push({ role: 'user', text });
 
         if (text === 'Сформировать итог разбора') {
-          const summary = 'ИТОГ РАЗБОРА ТРЕКА:
-' + state.trackMessages
+          const summary = 'ИТОГ РАЗБОРА ТРЕКА:\n' + state.trackMessages
             .filter(m => m.role === 'user' && m.text !== 'Сформировать итог разбора')
-            .map((m, i) => `${i + 1}. ${m.text}`).join('
-');
-          state.trackMessages.push({ role: 'bot', text: summary + '
-
-Можешь сохранить этот разбор в архив кнопкой ниже.' });
+            .map((m, i) => `${i + 1}. ${m.text}`).join('\n');
+          state.trackMessages.push({ role: 'bot', text: summary + '\n\nМожешь сохранить этот разбор в архив кнопкой ниже.' });
           renderTrackChat();
           return;
         }
 
         if (state.trackStep < 5) state.trackStep++;
         const nextStep = TRACK_STEPS[state.trackStep - 1];
-        const history = state.trackMessages.map(m => `${m.role === 'user' ? 'Пользователь' : 'Коуч'}: ${m.text}`).join('
-');
+        const history = state.trackMessages.map(m => `${m.role === 'user' ? 'Пользователь' : 'Коуч'}: ${m.text}`).join('\n');
         let reply = await callGemini(`Ты бережный пошаговый коуч по ГНМ. Разбираешь трек (сейчас ${nextStep.title}). Задай ОДИН точный вопрос на основе ответов пользователя.
 
 История:
@@ -1379,8 +1368,7 @@ ${history}`);
           state.tracksArchive.unshift({
             id: 'tr_' + Date.now(),
             date: new Date().toLocaleString('ru-RU'),
-            preview: userMsgs.map(m => '• ' + m.text).join('
-'),
+            preview: userMsgs.map(m => '• ' + m.text).join('\n'),
             messages: state.trackMessages
           });
           saveJSON(STORAGE_KEYS.tracksArchive, state.tracksArchive);
